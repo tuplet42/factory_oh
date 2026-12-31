@@ -238,7 +238,7 @@ final_ws_compressed/
 |---|---|---|
 | Jetson 내부 VLM | HTTP JSON | 127.0.0.1:8080 |
 | RB1 ↔ Jetson | TCP UTF-8 JSON-line, 요청/응답 | 192.168.55.1:9200 |
-| RB1 ↔ RB2 등 장비 세션 | TCP 장비 상태 및 작업 메시지 | RB1 192.168.110.143:9000 |
+| RB1 ↔ RB2 등 장비 세션 | TCP 장비 상태 및 작업 메시지 | <RB1_IP>:9000 |
 | Jetson ↔ Dobot | USB Serial | /dev/ttyACM0 (당시 설정) |
 | RB1 ↔ Conveyor | GPIO | 스테퍼 제어 |
 | RB2 ↔ 차체 | ROS 2 | 로컬 센서·오도메트리·속도 명령 |
