@@ -19,6 +19,14 @@ Factory OH는 생산 현장에서 작업자가 한국어 자연어로 요청한 
 - TCP 기반 공정 관제, 작업 승인, 상태 동기화 및 오류 처리
 - PC 기반 공정 시뮬레이션, 관제 UI, RoboDK 디지털 트윈 및 로봇팔 학습 연구
 
+### 프로젝트 개발 이력
+
+| 구분 | 내용 |
+|---|---|
+| SSAFY 팀 프로젝트 | VLM·AI Agent와 물류 로봇, 공정 관제 시스템의 설계·구현 및 통합 |
+| `v1.0.0-ssafy` (기준 태그) | SSAFY 프로젝트 종료 시점의 통합 코드 |
+| 향후 개인 개발 | 인식·추론 최적화, 공정 검증, 통신 안정성 및 재현성 개선 예정 |
+
 ## 2. 시스템 아키텍처
 
 ```mermaid
@@ -89,7 +97,7 @@ flowchart TD
     K --> L["COMPLETE · 결과 보고"]
 ```
 
-RB1은 정해진 공정 순서 및 준비 상태를 확인하며, 허용된 계획만 실행한다. 모션 완료만 확인된 경우 `VERIFY_FEED`에서 작업자가 실제 상차를 확인한다. `WAIT_FEED_READY`와 `WAIT_RB2_READY` 등의 상태에서 다음 장비의 최신 상태를 기다린다. 이 전달본의 배송 FSM은 PLACE에서 종료하며 **배송 완료 직후 자동 HOME 복귀를 수행하지 않는다**.
+RB1은 정해진 공정 순서 및 준비 상태를 확인하며, 허용된 계획만 실행한다. 모션 완료만 확인된 경우 `VERIFY_FEED`에서 작업자가 실제 상차를 확인한다. `WAIT_FEED_READY`와 `WAIT_RB2_READY` 등의 상태에서 다음 장비의 최신 상태를 기다린다. SSAFY 종료 버전의 배송 FSM은 PLACE에서 종료하며 **배송 완료 직후 자동 HOME 복귀를 수행하지 않는다**.
 
 ### 4.2 회수 (Retrieve)
 
@@ -154,19 +162,19 @@ D435i의 RGB 영상(640×480, 캡처 목표 15 FPS, JPEG 갱신 목표 5 FPS)에
 | `jetson_link.py`, `agent_client.py` | Jetson RPC와 사용자 입력 |
 | `belt_worker.py`, `stepper_belt.py`, `belt.json` | 스테퍼 이송, 동작 시간 및 정지 결과 관리 |
 
-컨베이어는 RB1의 GPIO 스테퍼 제어를 활용하며 전달 설정의 이송 기준은 11초이다. `timed_transfer_complete` 및 `belt_stopped`는 시간과 벨트 정지를 의미하며, 실제 블록 도착 자체를 보증하지 않는다. SO-101의 손목 카메라가 집기 전 물체를 확인한다. 초기 영상 분류 및 서보 분기 코드는 남아 있지만 현재 배송 FSM에서 호출하지 않는다.
+컨베이어는 RB1의 GPIO 스테퍼 제어를 활용하며 종료 버전 설정의 이송 기준은 11초이다. `timed_transfer_complete` 및 `belt_stopped`는 시간과 벨트 정지를 의미하며, 실제 블록 도착 자체를 보증하지 않는다. SO-101의 손목 카메라가 집기 전 물체를 확인한다. 초기 영상 분류 및 서보 분기 코드는 남아 있지만 현재 배송 FSM에서 호출하지 않는다.
 
 관련 문서: [RB1](Factory_OH/field/RB1/status_hub/README_RB1.md) · [Jetson 연결](Factory_OH/field/RB1/status_hub/JETSON_LINK.md)
 
 ### 5.4 RB2 · TurtleBot3 주행
 
-초기 SLAM/Nav2 실험에서는 지도, AMCL, 비용 지도, 주행 파라미터를 검토하였다. 최종 전달본의 `factory.py nav`는 `odom_nav.Navigation`을 사용한다.
+초기 SLAM/Nav2 실험에서는 지도, AMCL, 비용 지도, 주행 파라미터를 검토하였다. SSAFY 종료 버전의 `factory.py nav`는 `odom_nav.Navigation`을 사용한다.
 
 - HOME 기준 자세를 원점으로 기록하고 상대 오도메트리로 정차 위치 및 경로 관리
 - Teach & Repeat 및 경로 확인, 위치·방향·정지 상태 검사
 - SO-101 동작 중 차체 정렬 및 정지 interlock
 - HOME과 STATION_1은 기록된 위치, STATION_2는 대칭 추정 후보
-- 전달된 `stations_odom.json`의 네 경로는 모두 `verified: false`이므로 현장 경로 검증이 필요하다.
+- 종료 버전의 `stations_odom.json`의 네 경로는 모두 `verified: false`이므로 현장 경로 검증이 필요하다.
 
 관련 문서: [오도메트리 주행](Factory_OH/field/RB2/status_hub/README_ODOM.md) · [RB2 기존 배포 문서](Factory_OH/field/RB2/status_hub/README_RB2.md)
 
@@ -201,10 +209,10 @@ Diffusion Policy 연구는 전방/손목 카메라와 관절 상태를 사용하
 
 ![TurtleBot3와 SO-101 결합 모델](Factory_OH/simulation/digital_twin/Mobile/Preview.png)
 
-## 6. 제출 폴더 구조
+## 6. 저장소 구조
 
 ```text
-final_ws_compressed/
+Factory-OH/
 ├── README.md                         # 전체 프로젝트 통합 문서
 ├── Factory_OH/
 │   ├── README.md                     # 기존 팀 코드 / 인수인계 문서
@@ -236,14 +244,14 @@ final_ws_compressed/
 
 | 구간 | 방식 | 현장 설정 |
 |---|---|---|
-| Jetson 내부 VLM | HTTP JSON | 127.0.0.1:8080 |
-| RB1 ↔ Jetson | TCP UTF-8 JSON-line, 요청/응답 | 192.168.55.1:9200 |
-| RB1 ↔ RB2 등 장비 세션 | TCP 장비 상태 및 작업 메시지 | <RB1_IP>:9000 |
-| Jetson ↔ Dobot | USB Serial | /dev/ttyACM0 (당시 설정) |
+| Jetson 내부 VLM | HTTP JSON | `127.0.0.1:8080` |
+| RB1 ↔ Jetson | TCP UTF-8 JSON-line, 요청/응답 | `192.168.55.1:9200` |
+| RB1 ↔ RB2 등 장비 세션 | TCP 장비 상태 및 작업 메시지 | `<RB1_IP>:9000` |
+| Jetson ↔ Dobot | USB Serial | `/dev/ttyACM*` |
 | RB1 ↔ Conveyor | GPIO | 스테퍼 제어 |
-| RB2 ↔ 차체 | ROS 2 | 로컬 센서·오도메트리·속도 명령 |
+| RB2 내부 모듈 | ROS 2 | 로컬 센서·오도메트리·속도 명령 |
 
-상기 주소 및 포트는 저장된 개발 환경 기준이다. 배포 환경의 네트워크, USB 직렬 장치 및 카메라 번호는 확인 후 설정한다.
+상기 주소 및 포트는 개발 환경 기준이다. Jetson–RB1 연결은 USB 가젯 네트워크를 사용하며, RB1의 교육장 네트워크 주소는 환경에 따라 달라지므로 명시하지 않는다. 배포 시 RB1 IP, USB 직렬 장치 및 카메라 번호를 확인 후 설정한다.
 
 ### RB1–Jetson 주요 메시지
 
@@ -261,7 +269,7 @@ RB1의 `verify_feed`는 자체 FSM 확인 명령으로 Jetson의 `dobot_confirm`
 
 ## 8. 실행 및 재현 방법
 
-제출본은 소스, 구조, 설정, 검증 기록 중심의 보관본이다. 모델 가중치·llama.cpp 빌드·학습 데이터·가상환경·장비 비밀키는 포함되지 않는다. 실제 환경을 구성하기 전에 소스 및 설정을 확인한다.
+SSAFY 종료 버전은 소스, 구조, 설정, 검증 기록 중심의 보관본이다. 모델 가중치·llama.cpp 빌드·학습 데이터·가상환경·장비 비밀키는 포함되지 않는다. 실제 환경을 구성하기 전에 소스 및 설정을 확인한다.
 
 ### 8.1 하드웨어 없이 소프트웨어 검증
 
@@ -300,11 +308,11 @@ RoboDK 재생은 별도 설치·환경 설정이 필요하다. 학습 연구는 
 
 Jetson의 세 실행 모듈은 `~/ssafy_ws/{vlm_ws,realsense,dobot_ws}`를 전제로 하는 경로가 있으므로 기존 장비 경로를 확인한다. 상세 실행 방법은 [Jetson README](Jetson/README.md)를 참고한다.
 
-RB1의 `factory.py integrated`, RB2의 `factory.py nav` 및 `arm`은 실제 구동 역할이다. 승인·실측·현장 확인을 완료하지 않았다면 무구동 검증 및 preview까지만 수행한다. 공유본의 `mission_site.json` 통신 키는 비어 있으므로 실제 장비에 동일한 비공개 키를 설정해야 한다. 제어 역할을 중복 실행하거나 기존 운용 설정을 무단으로 덮어쓰지 않는다.
+RB1의 `factory.py integrated`, RB2의 `factory.py nav` 및 `arm`은 실제 구동 역할이다. 승인·실측·현장 확인을 완료하지 않았다면 무구동 검증 및 preview까지만 수행한다. 종료 버전의 `mission_site.json` 통신 키는 비어 있으므로 실제 장비에 동일한 비공개 키를 설정해야 한다. 제어 역할을 중복 실행하거나 기존 운용 설정을 무단으로 덮어쓰지 않는다.
 
 ## 9. 검증 기록
 
-### 소프트웨어 검증 (제출본 내 기존 기록)
+### 소프트웨어 검증 (프로젝트 기간 중 기존 기록)
 
 | 항목 | 결과 |
 |---|---|
@@ -318,27 +326,27 @@ RB1의 `factory.py integrated`, RB2의 `factory.py nav` 및 `arm`은 실제 구�
 
 출처: [기존 검증 로그](Factory_OH/docs/verification.txt). 69건 단위 테스트 통과는 기존 기록이며, IK 수치 허용 오차는 실제 장비 위치 정확도가 아니다.
 
-### Jetson 개발 기록 및 이번 문서 작성 시 확인
+### Jetson 개발 기록 및 소스코드 기반 추가 검증
 
 | 항목 | 결과 |
 |---|---|
 | VLM 요청 처리시간 | 현장 단일 기록: Intent 1.525 s, Vision 1.497 s, Planning 약 0 s, Total 3.023 s |
 | 카메라-로봇 보정 | 검증점 3개, RMSE 5.742 mm 및 최대 5.814 mm (저장 행렬·CSV 재계산 일치) |
 | 소스 정적 확인 | Jetson Python 21개, Factory_OH Python 168개 구문 검사 통과; Factory_OH JSON 36개 파싱 통과 |
-| 이번 RB1 재검증 | Jetson 링크/Stepper 테스트 12건 통과 |
-| 이번 RB2 재검증 | 오도메트리 테스트 5건 통과 |
-| 이번 JSON 검증 | 배송·회수 예시 모두 mission.validate 통과 |
-| 이번 Jetson Mock | 계획, 결과, task ID 중복 반환 및 색상 불일치 거부 확인 |
+| RB1 추가 검증 | Jetson 링크/Stepper 테스트 12건 통과 |
+| RB2 추가 검증 | 오도메트리 테스트 5건 통과 |
+| JSON 추가 검증 | 배송·회수 예시 모두 mission.validate 통과 |
+| Jetson Mock 추가 검증 | 계획, 결과, task ID 중복 반환 및 색상 불일치 거부 확인 |
 
-이번 환경에는 OpenCV가 없어 test_transport_time의 import가 차단됐으며 전체 검증 스위트와 카메라, 실제 모델, 로봇 하드웨어 시험은 재실시하지 않았다. 처리 시간은 전체 공정 시간이나 반복 평균이 아니다.
+추가 검증 환경에는 OpenCV가 없어 test_transport_time의 import가 차단됐으며 전체 검증 스위트와 카메라, 실제 모델, 로봇 하드웨어 시험은 재실시하지 않았다. 처리 시간은 전체 공정 시간이나 반복 평균이 아니다.
 
 ## 10. 현재 한계 및 재현 시 확인 사항
 
 - **물리 완료와 논리 완료:** Dobot 모션 및 흡착 명령 상태 확인은 실제 상차 성공의 자동 검증과 다르다. 컨베이어의 시간 기반 이송과 SO-101의 그리퍼 개방률 기반 판정도 독립적인 실물 검증이 필요하다.
 - **보정:** RealSense에 저장된 보정 리포트는 candidate_only이며, 자동 제어 설정의 승인 플래그와 별개로 재실측이 필요하다. RB2의 STATION_2 및 경로는 미검증 상태로 보존되어 있다.
-- **최종 스냅샷 간 호환성:** RB1의 현장 사용자 확인(`verify_feed`)은 자체 FSM만 진행하는 반면 Jetson 자동 제어의 `pending_task`는 `dobot_confirm`으로 해제된다. 전달본 RB1 브리지에는 해당 확인을 Jetson에 전달하는 경로가 확인되지 않는다. 연속 자동 배송 전 이 인터페이스를 통합 검증할 필요가 있다. 수동 완료 메시지의 좌표 필드와 실패 메시지의 추가 필드 허용 범위도 서로 일치하도록 확인해야 한다.
+- **최종 스냅샷 간 호환성:** RB1의 현장 사용자 확인(`verify_feed`)은 자체 FSM만 진행하는 반면 Jetson 자동 제어의 `pending_task`는 `dobot_confirm`으로 해제된다. 종료 버전의 RB1 브리지에는 해당 확인을 Jetson에 전달하는 경로가 확인되지 않는다. 연속 자동 배송 전 이 인터페이스를 통합 검증할 필요가 있다. 수동 완료 메시지의 좌표 필드와 실패 메시지의 추가 필드 허용 범위도 서로 일치하도록 확인해야 한다.
 - **시야 및 인식:** 유사 색상, 조명, 반사, 가림으로 오검출 가능성이 있고 복수 동일 색상 후보의 자동 선택은 제한된다.
-- **운영:** 현장에서는 ROS/네트워크 지연과 offline, 알람 및 흡착 실패 문제가 발생한 기록이 있다. 제출본은 노트북과 Jetson 보관본의 합본이며 RB1/RB2 실제 장치에서 최종 실행된 파일과 바이트 단위 동일성은 확인하지 못했다.
+- **운영:** 현장에서는 ROS/네트워크 지연과 offline, 알람 및 흡착 실패 문제가 발생한 기록이 있다. 종료 버전은 노트북과 Jetson 보관본의 합본이며 RB1/RB2 실제 장치에서 최종 실행된 파일과 바이트 단위 동일성은 확인하지 못했다.
 - **안전 및 성능:** 범위 검사, interlock 및 상태 감시를 도입했으나 전체 충돌 회피·물리 안전 인증 및 반복 E2E 성공률은 별도 시험이 필요하다.
 
 ## 11. 프로젝트 성과 및 후속 개선
@@ -353,6 +361,12 @@ RB1의 `factory.py integrated`, RB2의 `factory.py nav` 및 `arm`은 실제 구�
 4. 완료 신호 계약 보완, 장비 상태 영속화 및 복구 시나리오 정립
 5. 모듈별 환경 버전 고정, 경로 외부화, 통합 테스트와 재현 자동화
 
----
+## 12. License & Third-Party Assets
 
-**문서 기준:** 2026-12-24 `final_ws_compressed.tar.gz` 내 Factory_OH 및 Jetson 실제 소스와 기존 문서·검증 기록. 최종 현장 구현과 초기 시뮬레이션/연구 경로를 구분하였다. 본 문서 작성 과정에서 기존 팀 소스 및 장비 제어 코드는 변경하지 않았다.
+본 프로젝트는 SSAFY 교육 과정에서 수행한 팀 프로젝트이다.
+
+외부 라이브러리, SDK, AI 모델, CAD 및 디지털 트윈 자료는 각 권리자의 라이선스 및 이용 조건을 따른다.
+
+교육 과정에서 제공된 소프트웨어를 활용하여 제작하거나 수집한 CAD 자료는 별도의 재배포 조건이 적용될 수 있으며, 공개 권한이 확인된 자료에 한하여 배포한다.
+
+---
