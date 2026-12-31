@@ -1,0 +1,12 @@
+{
+  "stepper": {
+    "chip_label": "pinctrl-rp1",
+    "dir_pin": 17,
+    "step_pin": 27,
+    "enable_pin": 22,
+    "direction": 0,
+    "half_period_s": 0.0005,
+    "direction_setup_s": 0.002
+  },
+  "travel_duration_s": 11.0
+}

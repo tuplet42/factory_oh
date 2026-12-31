@@ -1,0 +1,12 @@
+{
+  "pi": "192.168.110.143",
+  "port": 9000,
+  "rb2": "turtlebot2@192.168.110.172",
+  "key": "",
+  "profile": "field",
+  "role": "pi",
+  "vlm_ws": "~/ssafy_ws/vlm_ws",
+  "pick": "",
+  "place": "",
+  "device": "cpu"
+}

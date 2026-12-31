@@ -1,0 +1,28 @@
+{
+  "type": "plan_response",
+  "task_id": "demo-deliver",
+  "status": "ready",
+  "intent": "deliver",
+  "requires_approval": true,
+  "steps": [
+    {
+      "tool": "pick_object",
+      "arguments": {
+        "color": "red"
+      },
+      "step": 1
+    },
+    {
+      "tool": "navigate",
+      "arguments": {
+        "destination": "P1"
+      },
+      "step": 2
+    },
+    {
+      "tool": "place_object",
+      "arguments": {},
+      "step": 3
+    }
+  ]
+}

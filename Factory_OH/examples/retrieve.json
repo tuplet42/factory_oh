@@ -1,0 +1,38 @@
+{
+  "type": "plan_response",
+  "task_id": "demo-retrieve",
+  "status": "ready",
+  "intent": "retrieve",
+  "requires_approval": true,
+  "source": "P1",
+  "destination": "HOME",
+  "verification": "deferred_to_rb2",
+  "steps": [
+    {
+      "tool": "navigate",
+      "arguments": {
+        "destination": "P1"
+      },
+      "step": 1
+    },
+    {
+      "tool": "pick_object",
+      "arguments": {
+        "color": "blue"
+      },
+      "step": 2
+    },
+    {
+      "tool": "navigate",
+      "arguments": {
+        "destination": "HOME"
+      },
+      "step": 3
+    },
+    {
+      "tool": "place_object",
+      "arguments": {},
+      "step": 4
+    }
+  ]
+}

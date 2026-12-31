@@ -1,0 +1,109 @@
+Python syntax and JSON parse OK
+field/RB1 -m unittest -v test_belt_worker test_dobot_belt_pipeline test_jetson_link test_stepper_belt test_transport_time
+test_duration_and_result (test_belt_worker.Tests) ... ok
+test_no_camera_pipeline (test_belt_worker.Tests) ... ok
+test_one_way_delivery (test_belt_worker.Tests) ... Dobot complete and conveyor fresh; FEED -> TO_END
+Belt stopped and RB2 fresh; TO_END -> DOCK
+ok
+test_completed_dispatches_once_then_waits_for_belt_stop (test_dobot_belt_pipeline.PipelineTests) ... dobot FEED pipeline-test
+Dobot complete and conveyor fresh; FEED -> TO_END
+conveyor TO_END pipeline-test
+Belt stopped and RB2 fresh; TO_END -> DOCK
+ok
+test_ambiguous_then_fresh_task (test_jetson_link.Tests) ... Dobot target ambiguous {'type': 'dobot_request', 'task_id': 'test', 'color': 'blue'}
+ok
+test_bad_results (test_jetson_link.Tests) ... ok
+test_completed_advances_belt (test_jetson_link.Tests) ... ok
+test_delivery_docks_at_home (test_jetson_link.Tests) ... ok
+test_jetson_color (test_jetson_link.Tests) ... ok
+test_motion_only_needs_operator (test_jetson_link.Tests) ... Operator confirmed feed test
+ok
+test_close (test_stepper_belt.Tests) ... ok
+test_direction_before_enable (test_stepper_belt.Tests) ... ok
+test_fault_disables (test_stepper_belt.Tests) ... ok
+test_invalid (test_stepper_belt.Tests) ... ok
+test_single_worker_stop_restart (test_stepper_belt.Tests) ... ok
+test_starts_disabled (test_stepper_belt.Tests) ... ok
+test_11_seconds (test_transport_time.Tests) ... ok
+test_error_stops (test_transport_time.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.414s
+
+OK
+field/RB1 test_completion_tcp.py
+Dobot complete and conveyor fresh; FEED -> TO_END
+Belt stopped and RB2 fresh; TO_END -> DOCK
+{"test": true, "transport": "TCP", "before": "FEED", "after": "DOCK", "transitions": ["TO_END", "DOCK"], "next_device": "turtlebot3", "conveyor_connection": "offline", "physical_motion": false}
+field/RB2 -m unittest -v test_ik_adapter test_map_geometry test_odom_nav
+test_base_moves (test_ik_adapter.Tests) ... Base interlock failed: base_moved odom <Mock name='mock.odom' id='127144265872240'> reference <Mock name='mock.arm_reference()' id='127144265874448'>
+ok
+test_failure (test_ik_adapter.Tests) ... ok
+test_mission_results (test_ik_adapter.Tests) ... ok
+test_pick (test_ik_adapter.Tests) ... ok
+test_place (test_ik_adapter.Tests) ... ok
+test_confirmed_dimensions (test_map_geometry.GeometryTests) ... ok
+test_duplicate_pose_rejected (test_map_geometry.GeometryTests) ... ok
+test_map_exact_match_and_stale_grid (test_map_geometry.GeometryTests) ... ok
+test_map_pixel_and_origin_mismatch (test_map_geometry.GeometryTests) ... ok
+test_nav2_merge_uses_new_radius_and_home (test_map_geometry.GeometryTests) ... ok
+test_obstacle_clearance (test_map_geometry.GeometryTests) ... ok
+test_shared_center_opposite_directions (test_map_geometry.GeometryTests) ... ok
+test_unmeasured_blocks_live_use (test_map_geometry.GeometryTests) ... ok
+test_wall_clearance (test_map_geometry.GeometryTests) ... ok
+test_confirmed_route (test_odom_nav.Tests) ... ok
+test_measured_and_unverified (test_odom_nav.Tests) ... ok
+test_mirror (test_odom_nav.Tests) ... ok
+test_no_station_zero (test_odom_nav.Tests) ... ok
+test_relative_roundtrip (test_odom_nav.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.066s
+
+OK
+simulation -m unittest -v test_dashboard test_drive_sim test_team_dispatch test_fsm
+test_cancel_response (test_dashboard.DashboardTests) ... ok
+test_pair (test_dashboard.DashboardTests) ... ok
+test_replacement (test_dashboard.DashboardTests) ... ok
+test_tcp (test_dashboard.DashboardTests) ... ok
+test_block_and_resume (test_drive_sim.DriveTests) ... ok
+test_block_return (test_drive_sim.DriveTests) ... ok
+test_busy (test_drive_sim.DriveTests) ... ok
+test_detour (test_drive_sim.DriveTests) ... ok
+test_pause_between_nodes (test_drive_sim.DriveTests) ... ok
+test_round_trip (test_drive_sim.DriveTests) ... ok
+test_delivery (test_team_dispatch.TeamTests) ... ok
+test_invalid_json (test_team_dispatch.TeamTests) ... ok
+test_query (test_team_dispatch.TeamTests) ... ok
+test_reject (test_team_dispatch.TeamTests) ... ok
+test_step_contract (test_team_dispatch.TeamTests) ... ok
+test_transport (test_team_dispatch.TeamTests) ... ok
+test_abort (test_fsm.ProcessTests) ... ok
+test_advanced_gates (test_fsm.ProcessTests) ... ok
+test_device_error (test_fsm.ProcessTests) ... ok
+test_disconnect (test_fsm.ProcessTests) ... ok
+test_failed_action (test_fsm.ProcessTests) ... ok
+test_hold_loss (test_fsm.ProcessTests) ... ok
+test_hold_other_job (test_fsm.ProcessTests) ... ok
+test_missing_arrival (test_fsm.ProcessTests) ... ok
+test_no_pick_without_stop (test_fsm.ProcessTests) ... ok
+test_pick_requires_hold (test_fsm.ProcessTests) ... ok
+test_stale_before_refresh (test_fsm.ProcessTests) ... ok
+test_stale_or_foreign_completion (test_fsm.ProcessTests) ... ok
+test_tcp_cycles (test_fsm.ProcessTests) ... ok
+test_timeout (test_fsm.ProcessTests) ... ok
+test_unconfirmed (test_fsm.ProcessTests) ... ok
+test_unconfirmed_release (test_fsm.ProcessTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 5.102s
+
+OK
+1 select red A FEED → TO_END → CLASSIFY → EJECT ↺ / KEEP → DOCK → PICK → DELIVER → PLACE → RETURN
+Jetson agent offline check OK test_tools
+Jetson agent offline check OK test_approval_policy
+Jetson agent offline check OK test_authorization
+Jetson agent offline check OK test_dispatcher
+IK to FK numerical round trip OK, 9 points, tolerance 0.1 mm, no hardware
+RoboDK station and simulation map present. RoboDK not launched.
+Both JSON examples accepted by RB1 mission.validate

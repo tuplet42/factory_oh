@@ -1,0 +1,55 @@
+{
+  "units": "m",
+  "status": "dimension_based_design",
+  "confirmed_dimensions": {
+    "workbench_width": 0.55,
+    "workbench_depth": 0.4,
+    "workbench_gap": 0.7,
+    "workbench_front_to_opposite_wall": 1.2,
+    "dobot_width": 0.6,
+    "dobot_depth": 0.5
+  },
+  "resolution": 0.01,
+  "width": 184,
+  "height": 164,
+  "origin": [
+    -0.92,
+    -1.37,
+    0.0
+  ],
+  "room_bounds": [
+    -0.9,
+    -1.35,
+    0.9,
+    0.25
+  ],
+  "obstacles": [
+    [
+      -0.9,
+      -1.35,
+      -0.35,
+      -0.95
+    ],
+    [
+      0.35,
+      -1.35,
+      0.9,
+      -0.95
+    ],
+    [
+      0.3,
+      -0.25,
+      0.9,
+      0.25
+    ]
+  ],
+  "robot_diameter": 0.36,
+  "robot_radius": 0.18,
+  "footprint_padding": 0.05,
+  "minimum_center_clearance": 0.23,
+  "home_floor_xy": [
+    0.9,
+    1.35
+  ],
+  "home_yaw": 0.0
+}

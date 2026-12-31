@@ -1,0 +1,17 @@
+{
+  "units": "cm",
+  "status": "draft_pending_layout_confirmation",
+  "assumptions": {
+    "workbench_count": 2,
+    "workbench_width": 55,
+    "workbench_depth": 40,
+    "clear_gap_between_workbenches": 70,
+    "workbench_front_to_opposite_wall": 120,
+    "dobot_width": 60,
+    "dobot_depth": 50,
+    "dobot_location": "opposite_wall_left",
+    "outer_width_if_flush_to_side_walls": 180,
+    "outer_depth": 160
+  },
+  "station_poses": "not_recomputed; requires docking reach and layout confirmation"
+}

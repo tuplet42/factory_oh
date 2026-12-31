@@ -1,0 +1,14 @@
+{
+  "measured": false,
+  "port": null,
+  "tool": null,
+  "ratio": null,
+  "low": null,
+  "high": null,
+  "park": null,
+  "above_pick": null,
+  "pick": null,
+  "above_drop": null,
+  "drop": null,
+  "pick_roi": null
+}

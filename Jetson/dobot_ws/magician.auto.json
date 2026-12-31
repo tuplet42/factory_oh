@@ -1,0 +1,62 @@
+{
+  "measured": true,
+  "calibration_verified": true,
+  "port": "/dev/ttyACM0",
+  "tool": "suction",
+  "motion_profile": "mixed",
+  "ratio": 5,
+  "low": [
+    -70,
+    -245,
+    18,
+    -55
+  ],
+  "high": [
+    170,
+    10,
+    120,
+    5
+  ],
+  "pick_xy_min": [
+    -69.0,
+    -243.0
+  ],
+  "pick_xy_max": [
+    108.0,
+    -113.0
+  ],
+  "pick_z": 18.0,
+  "pick_r": -51.62,
+  "above_pick_z": 48.93,
+  "park": [
+    150.0,
+    0.0,
+    100.0,
+    0.0
+  ],
+  "above_drop": [
+    166.09,
+    1.98,
+    117.08,
+    0.68
+  ],
+  "drop": [
+    166.09,
+    1.98,
+    85.34,
+    0.68
+  ],
+  "approved_pick_regions": [
+    {
+      "min": [
+        -69.0,
+        -243.0
+      ],
+      "max": [
+        108.0,
+        -113.0
+      ]
+    }
+  ],
+  "auto_enabled": true
+}

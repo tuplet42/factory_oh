@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "frame": "HOME_relative",
+  "units": [
+    "m",
+    "m",
+    "rad"
+  ],
+  "recorded_home_odom": [
+    -0.2700871578613532,
+    0.7476978919206836,
+    0.6815983653068542
+  ],
+  "stations": {
+    "HOME": {
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "measured": true
+    },
+    "STATION_1": {
+      "pose": [
+        0.5902495219665707,
+        -0.8291522431501296,
+        -1.3589184880256653
+      ],
+      "measured": true
+    },
+    "STATION_2": {
+      "pose": [
+        -0.5902495219665707,
+        -0.8291522431501296,
+        -1.3589184880256653
+      ],
+      "measured": false,
+      "source": "mirror station_1; physical check required"
+    }
+  },
+  "routes": {
+    "HOME->STATION_1": {
+      "verified": false,
+      "via": []
+    },
+    "STATION_1->HOME": {
+      "verified": false,
+      "via": []
+    },
+    "HOME->STATION_2": {
+      "verified": false,
+      "via": []
+    },
+    "STATION_2->HOME": {
+      "verified": false,
+      "via": []
+    }
+  }
+}
